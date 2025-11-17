@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About – EstateBook</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --primary: #4f46e5; }
+    .btn-primary { @apply bg-[var(--primary)] text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition; }
+    .section { @apply py-16; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-[var(--primary)]">EstateBook</h1>
+      <nav class="md:flex gap-6 text-sm">
+        <a href="index.html" class="hover:text-[var(--primary)]">Home</a>
+        <a href="about.html" class="text-[var(--primary)] font-medium">About</a>
+        <a href="contact.html" class="hover:text-[var(--primary)]">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="bg-[var(--primary)] text-white py-20">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">About EstateBook</h2>
+      <p class="text-lg max-w-2xl mx-auto">
+        Your trusted partner for finding the perfect short-term stay – from luxury villas to cozy city lofts.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION WITH IMAGE ==================== -->
+  <section class="section bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h3 class="text-3xl font-bold text-gray-900 mb-4">Our Mission</h3>
+          <p class="text-gray-600 leading-relaxed">
+            At EstateBook, we believe travel should be effortless and memorable. 
+            We connect travelers with unique, high-quality homes while giving property owners a simple way to share their spaces.
+          </p>
+        </div>
+
+        <!-- EDIT THIS IMAGE URL -->
+        <img 
+          src="images/download.jpg" 
+          alt="Team working together" 
+          class="w-full h-auto rounded-xl shadow-lg object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALUES ==================== -->
+  <section class="section bg-gray-100">
+    <div class="max-w-5xl mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center mb-12">Our Core Values</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-[var(--primary)] text-white rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4 class="font-semibold text-lg mb-2">Trust</h4>
+          <p class="text-gray-600">Verified listings and secure bookings every time.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-[var(--primary)] text-white rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/></svg>
+          </div>
+          <h4 class="font-semibold text-lg mb-2">Transparency</h4>
+          <p class="text-gray-600">No hidden fees – what you see is what you pay.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-[var(--primary)] text-white rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h4 class="font-semibold text-lg mb-2">Community</h4>
+          <p class="text-gray-600">Travelers and hosts building connections worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TEAM WITH IMAGES ==================== -->
+  <section class="section bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center mb-12">Meet the Team</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- EDIT THESE IMAGE URLs -->
+        <div class="text-center">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face" alt="Sarah Chen" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md">
+          <h4 class="font-semibold text-lg">Sarah Chen</h4>
+          <p class="text-[var(--primary)]">CEO & Founder</p>
+        </div>
+
+        <div class="text-center">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" alt="Michael Torres" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md">
+          <h4 class="font-semibold text-lg">Michael Torres</h4>
+          <p class="text-[var(--primary)]">Head of Operations</p>
+        </div>
+
+        <div class="text-center">
+          <img src="images/Emily watson.jpg" alt="Emily Watson" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md">
+          <h4 class="font-semibold text-lg">Emily Watson</h4>
+          <p class="text-[var(--primary)]">Customer Experience</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="bg-[var(--primary)] text-white py-16">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-4">Ready to Explore?</h3>
+      <p class="mb-8 max-w-xl mx-auto">
+        Browse thousands of unique stays and book your next adventure today.
+      </p>
+      <a href="index.html" class="btn-primary inline-block">Start Browsing</a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <p class="mb-4">© 2025 EstateBook. All rights reserved.</p>
+      <div class="flex justify-center gap-6 text-sm">
+        <a href="#" class="hover:text-white">Privacy Policy</a>
+        <a href="#" class="hover:text-white">Terms of Service</a>
+        <a href="#" class="hover:text-white">Support</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

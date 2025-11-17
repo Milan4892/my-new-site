@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EstateBook – Find Your Stay</title>
+
+  <!-- Tailwind CSS (via CDN – pure CSS) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #4f46e5;
+    }
+    .btn-primary {
+      @apply bg-[var(--primary)] text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition;
+    }
+    .card {
+      @apply bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition;
+    }
+    .modal {
+      @apply fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50;
+    }
+    .modal-content {
+      @apply bg-white rounded-xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-[var(--primary)]">EstateBook</h1>
+      <nav class="md:flex gap-6 text-sm">
+        <a href="index.html" class="hover:text-[var(--primary)]">Home</a>
+        <a href="about.html" class="hover:text-[var(--primary)]">About</a>
+        <a href="contact.html" class="hover:text-[var(--primary)]">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SEARCH ==================== -->
+  <section class="bg-[var(--primary)] text-white py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-4xl font-bold mb-6 text-center">Find Your Perfect Stay</h2>
+      <div class="bg-white rounded-lg shadow-lg p-4 flex flex-col md:flex-row gap-4 text-gray-800">
+        <div class="flex-1 relative">
+          <svg class="absolute left-3 top-3 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" placeholder="City, address, or property name"
+                 class="w-full pl-10 pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+        </div>
+        <button class="btn-primary">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <div class="max-w-7xl mx-auto px-4 py-8 flex gap-8">
+
+    <!-- Filters Sidebar -->
+    <aside class="hidden md:block w-64 space-y-6">
+      <div>
+        <h3 class="font-semibold mb-2">Price per night</h3>
+        <input type="range" min="0" max="1000" value="1000" class="w-full"/>
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>$0</span><span>$1000</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-2">Bedrooms</h3>
+        <select class="w-full border rounded-md px-3 py-2">
+          <option>Any</option><option>1</option><option>2</option><option>3</option><option>4+</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Property Grid -->
+    <main class="flex-1">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Property Card 1 -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop" alt="Villa" class="w-full h-48 object-cover"/>
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">Luxury Villa with Ocean View</h3>
+            <p class="text-gray-600 flex items-center gap-1 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Malibu, CA
+            </p>
+            <div class="flex gap-3 text-sm text-gray-500 mt-2">
+              <span>4 beds</span><span>3 baths</span><span>3200 sqft</span>
+            </div>
+            <p class="mt-3 text-xl font-bold text-[var(--primary)]">$450 <span class="text-sm font-normal text-gray-600">/ night</span></p>
+          </div>
+        </div>
+
+        <!-- Property Card 2 -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop" alt="Loft" class="w-full h-48 object-cover"/>
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">Cozy Downtown Loft</h3>
+            <p class="text-gray-600 flex items-center gap-1 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              San Francisco, CA
+            </p>
+            <div class="flex gap-3 text-sm text-gray-500 mt-2">
+              <span>2 beds</span><span>1 bath</span><span>950 sqft</span>
+            </div>
+            <p class="mt-3 text-xl font-bold text-[var(--primary)]">$180 <span class="text-sm font-normal text-gray-600">/ night</span></p>
+          </div>
+        </div>
+
+        <!-- Property Card 3 -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&h=400&fit=crop" alt="Cabin" class="w-full h-48 object-cover"/>
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">Mountain Cabin Retreat</h3>
+            <p class="text-gray-600 flex items-center gap-1 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Aspen, CO
+            </p>
+            <div class="flex gap-3 text-sm text-gray-500 mt-2">
+              <span>3 beds</span><span>2 baths</span><span>2100 sqft</span>
+            </div>
+            <p class="mt-3 text-xl font-bold text-[var(--primary)]">$320 <span class="text-sm font-normal text-gray-600">/ night</span></p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== STATIC BOOKING MODAL (for demo) ==================== -->
+  <div class="modal">
+    <div class="modal-content">
+      <div class="relative h-80 bg-gray-200">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&h=600&fit=crop" alt="Property" class="w-full h-full object-cover"/>
+        <button class="absolute top-4 right-4 bg-black/50 text-white p-2 rounded-full">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <h2 class="text-2xl font-bold">Luxury Villa with Ocean View</h2>
+        <p class="text-gray-600 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Malibu, CA
+        </p>
+
+        <div class="flex gap-4 text-sm text-gray-600 my-4">
+          <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"/></svg> 4 beds</span>
+          <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"/></svg> 3 baths</span>
+          <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"/></svg> 3200 sqft</span>
+        </div>
+
+        <div class="border-t pt-4">
+          <div class="flex gap-6 mb-4 font-medium">
+            <span class="pb-2 border-b-2 border-[var(--primary)]">Details</span>
+            <span class="pb-2 text-gray-500">Book</span>
+          </div>
+
+          <!-- Details -->
+          <p class="text-gray-700">
+            Stunning modern villa with panoramic ocean views, private pool, and direct beach access. Perfect for luxury getaways.
+          </p>
+
+          <!-- Booking Form (static) -->
+          <form class="mt-6 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-1">Check-in</label>
+                <input type="date" class="w-full border rounded-md px-3 py-2"/>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1">Check-out</label>
+                <input type="date" class="w-full border rounded-md px-3 py-2"/>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-1">Guests</label>
+              <select class="w-full border rounded-md px-3 py-2">
+                <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option>
+              </select>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-lg font-semibold">$450 / night</p>
+                <p class="text-sm text-gray-600">—</p>
+              </div>
+              <button type="submit" class="btn-primary">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <p class="mb-4">&copy; 2025 EstateBook. All rights reserved.</p>
+      <div class="flex justify-center gap-6 text-sm">
+        <a href="#" class="hover:text-white">Privacy Policy</a>
+        <a href="#" class="hover:text-white">Terms of Service</a>
+        <a href="#" class="hover:text-white">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
